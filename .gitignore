@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+db.sqlite3
+.env
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+
+# Архивы и PDF из комплекта макетов (не нужны для работы сайта)
+static/images/**/*.zip
+static/images/**/*.pdf
