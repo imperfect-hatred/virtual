@@ -1,55 +1,30 @@
 {% load static %}
-<div
-  id="{{ carousel_id|default:'mainCarousel' }}"
-  class="carousel slide mb-3 banquet-carousel"
-  data-bs-ride="carousel"
-  data-bs-interval="3000"
->
+<div id="{{ carousel_id|default:'mainCarousel' }}" class="carousel slide mb-3 banquet-carousel" data-bs-ride="carousel"
+  data-bs-interval="3000">
   <div class="carousel-inner rounded-3 overflow-hidden shadow-sm">
     <div class="carousel-item active">
-      <img
-        src="{% static 'images/image (1).jpeg' %}"
-        class="d-block w-100 banquet-carousel__img"
-        alt="Зал для банкета"
-      />
+      <img src="{% static 'images/image.jpeg' %}" class="d-block w-100 banquet-carousel__img" alt="Банкетный зал" />
     </div>
     <div class="carousel-item">
-      <img
-        src="{% static 'images/image (2).jpeg' %}"
-        class="d-block w-100 banquet-carousel__img"
-        alt="Ресторан"
-      />
+      <img src="{% static 'images/None-106945.jpg' %}" class="d-block w-100 banquet-carousel__img"
+        alt="Ресторан для банкета" />
     </div>
     <div class="carousel-item">
-      <img
-        src="{% static 'images/image (3).jpeg' %}"
-        class="d-block w-100 banquet-carousel__img"
-        alt="Летняя веранда"
-      />
+      <img src="{% static 'images/unnamed (1).jpg' %}" class="d-block w-100 banquet-carousel__img"
+        alt="Летняя веранда" />
     </div>
     <div class="carousel-item">
-      <img
-        src="{% static 'images/image (4).jpeg' %}"
-        class="d-block w-100 banquet-carousel__img"
-        alt="Закрытая веранда"
-      />
+      <img src="{% static 'images/unnamed (2).jpg' %}" class="d-block w-100 banquet-carousel__img"
+        alt="Закрытая веранда" />
     </div>
   </div>
-  <button
-    class="carousel-control-prev"
-    type="button"
-    data-bs-target="#{{ carousel_id|default:'mainCarousel' }}"
-    data-bs-slide="prev"
-  >
+  <button class="carousel-control-prev" type="button" data-bs-target="#{{ carousel_id|default:'mainCarousel' }}"
+    data-bs-slide="prev">
     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Назад</span>
   </button>
-  <button
-    class="carousel-control-next"
-    type="button"
-    data-bs-target="#{{ carousel_id|default:'mainCarousel' }}"
-    data-bs-slide="next"
-  >
+  <button class="carousel-control-next" type="button" data-bs-target="#{{ carousel_id|default:'mainCarousel' }}"
+    data-bs-slide="next">
     <span class="carousel-control-next-icon" aria-hidden="true"></span>
     <span class="visually-hidden">Вперёд</span>
   </button>
