@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Отзыв — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <h1 class="h4 mb-3">Оставить отзыв</h1>
+
+  <form method="post" class="card border-0 shadow-sm micro-animate">
+    <div class="card-body">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label">Текст отзыва</label>
+        {{ form.text }}
+        {% for err in form.text.errors %}
+          <div class="text-danger small mt-1">{{ err }}</div>
+        {% endfor %}
+      </div>
+
+      <button type="submit" class="btn btn-success w-100 micro-animate">Сохранить отзыв</button>
+    </div>
+  </form>
+{% endblock %}

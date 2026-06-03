@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% block title %}Админ-панель — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+    <h1 class="h4 m-0">Админ-панель</h1>
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm micro-animate">На главную</a>
+  </div>
+
+  <form method="get" class="card border-0 shadow-sm micro-animate mb-3">
+    <div class="card-body">
+      <div class="row g-2 align-items-end">
+        <div class="col-12 col-sm-6">
+          <label class="form-label">Статус</label>
+          <select name="status" class="form-select">
+            <option value="">Все</option>
+            {% for val, label in status_choices %}
+              <option value="{{ val }}" {% if request.GET.status == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12 col-sm-6">
+          <label class="form-label">Помещение</label>
+          <select name="room_type" class="form-select">
+            <option value="">Все</option>
+            {% for val, label in room_type_choices %}
+              <option value="{{ val }}" {% if request.GET.room_type == val %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Поиск (логин / ФИО)</label>
+          <input
+            type="text"
+            name="q"
+            value="{{ request.GET.q|default:'' }}"
+            class="form-control"
+            placeholder="Например, ivanov"
+          />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label">Сортировка</label>
+          <select name="sort" class="form-select">
+            <option value="-created_at" {% if request.GET.sort == '-created_at' or not request.GET.sort %}selected{% endif %}>Сначала новые</option>
+            <option value="created_at" {% if request.GET.sort == 'created_at' %}selected{% endif %}>Сначала старые</option>
+            <option value="-banquet_date" {% if request.GET.sort == '-banquet_date' %}selected{% endif %}>Дата банкета: позже</option>
+            <option value="banquet_date" {% if request.GET.sort == 'banquet_date' %}selected{% endif %}>Дата банкета: раньше</option>
+            <option value="-status" {% if request.GET.sort == '-status' %}selected{% endif %}>По статусу</option>
+          </select>
+        </div>
+
+        <div class="col-12 d-grid">
+          <button type="submit" class="btn btn-primary micro-animate">Применить фильтры</button>
+        </div>
+      </div>
+    </div>
+  </form>
+
+  <div class="card border-0 shadow-sm micro-animate">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-sm align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>Пользователь</th>
+              <th>Помещение</th>
+              <th>Дата</th>
+              <th>Оплата</th>
+              <th>Статус</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in requests %}
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ r.user.username }}</div>
+                  <div class="small text-muted">{{ r.user.fio }}</div>
+                </td>
+                <td>{{ r.get_room_type_display }}</td>
+                <td>{{ r.banquet_date|date:"d.m.Y" }}</td>
+                <td class="small">{{ r.get_payment_method_display }}</td>
+                <td>
+                  {% if r.status == 'new' %}
+                    <span class="badge status-badge--new">{{ r.get_status_display }}</span>
+                  {% elif r.status == 'assigned' %}
+                    <span class="badge status-badge--assigned">{{ r.get_status_display }}</span>
+                  {% else %}
+                    <span class="badge status-badge--completed">{{ r.get_status_display }}</span>
+                  {% endif %}
+                </td>
+                <td class="text-end">
+                  <a
+                    href="{% url 'admin_request_status' r.pk %}"
+                    class="btn btn-outline-primary btn-sm micro-animate"
+                  >
+                    Статус
+                  </a>
+                </td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td colspan="6" class="text-muted p-3">Заявок не найдено.</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      {% if is_paginated %}
+        <nav class="p-3 border-top">
+          <ul class="pagination pagination-sm justify-content-center mb-0">
+            {% if page_obj.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.room_type %}&room_type={{ request.GET.room_type }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">Назад</a>
+              </li>
+            {% endif %}
+            <li class="page-item disabled">
+              <span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+            </li>
+            {% if page_obj.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.status %}&status={{ request.GET.status }}{% endif %}{% if request.GET.room_type %}&room_type={{ request.GET.room_type }}{% endif %}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}{% if request.GET.sort %}&sort={{ request.GET.sort }}{% endif %}">Далее</a>
+              </li>
+            {% endif %}
+          </ul>
+        </nav>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

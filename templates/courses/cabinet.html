@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Кабинет — Банкетам.Нет{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+  <h1 class="h4 m-0">Личный кабинет</h1>
+  <a href="{% url 'apply_booking' %}" class="btn btn-success btn-sm micro-animate">Новая заявка</a>
+</div>
+
+{% include "includes/carousel.html" with carousel_id="cabinetCarousel" %}
+
+<div class="card border-0 shadow-sm micro-animate">
+  <div class="card-body">
+    <h2 class="h5 mb-3">История заявок</h2>
+
+    {% if requests %}
+    <div class="list-group list-group-flush">
+      {% for r in requests %}
+      <div class="list-group-item px-0">
+        <div class="d-flex flex-column gap-2">
+          <div class="d-flex align-items-start justify-content-between gap-2">
+            <div class="fw-semibold">{{ r.get_room_type_display }}</div>
+            {% if r.status == 'new' %}
+            <span class="badge status-badge--new">{{ r.get_status_display }}</span>
+            {% elif r.status == 'assigned' %}
+            <span class="badge status-badge--assigned">{{ r.get_status_display }}</span>
+            {% else %}
+            <span class="badge status-badge--completed">{{ r.get_status_display }}</span>
+            {% endif %}
+          </div>
+
+          <div class="small text-muted">
+            Дата банкета: {{ r.banquet_date|date:"d.m.Y" }} ·
+            Оплата: {{ r.get_payment_method_display }}
+          </div>
+
+          <div class="d-flex gap-2 flex-wrap align-items-center">
+            {% if r.reviewed_by_admin %}
+              {% if r.review %}
+              <span class="text-success small fw-semibold">Отзыв сохранён</span>
+              {% else %}
+              <a href="{% url 'review_create' r.pk %}" class="btn btn-outline-primary btn-sm micro-animate">
+                Оставить отзыв
+              </a>
+              {% endif %}
+            {% else %}
+            <span class="text-muted small">Отзыв доступен после проверки заявки администратором.</span>
+            {% endif %}
+          </div>
+
+          {% if r.review %}
+          <div class="bg-light rounded-3 p-2 border small">{{ r.review.text|truncatechars:200 }}</div>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="text-muted mb-0">Пока нет заявок. Оформите первое бронирование.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

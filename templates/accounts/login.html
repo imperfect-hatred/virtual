@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Вход — Банкетам.Нет{% endblock %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6">
+      <h1 class="h4 mb-3">Вход</h1>
+
+      <form method="post" class="card card-body micro-animate">
+        {% csrf_token %}
+
+        <div class="mb-3">
+          <label class="form-label">Логин</label>
+          <input
+            name="username"
+            type="text"
+            class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+            value="{{ form.username.value|default:'' }}"
+          />
+          {% for err in form.username.errors %}
+            <div class="invalid-feedback d-block">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Пароль</label>
+          <input
+            name="password"
+            type="password"
+            class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+          />
+          {% for err in form.password.errors %}
+            <div class="invalid-feedback d-block">{{ err }}</div>
+          {% endfor %}
+        </div>
+
+        {% if form.non_field_errors %}
+          <div class="alert alert-danger">
+            {% for err in form.non_field_errors %}{{ err }}{% endfor %}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-primary w-100 micro-animate">Войти</button>
+
+        <div class="text-center mt-3">
+          Еще не зарегистрированы?
+          <a href="{% url 'register' %}">Регистрация</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}
+

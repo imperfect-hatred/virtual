@@ -1,0 +1,231 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Банкетам.Нет{% endblock %}</title>
+
+    <link
+      href="{% static 'vendor/bootstrap/5.3.3/bootstrap.min.css' %}"
+      rel="stylesheet"
+    />
+
+    <style>
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter/static/Inter_18pt-Regular.ttf' %}") format("truetype");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter/static/Inter_18pt-Medium.ttf' %}") format("truetype");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter/static/Inter_18pt-SemiBold.ttf' %}") format("truetype");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "Inter";
+        src: url("{% static 'fonts/Inter/static/Inter_18pt-Bold.ttf' %}") format("truetype");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      :root {
+        --banquet-primary: #5c1f2e;
+        --banquet-primary-dark: #3d1420;
+        --banquet-accent: #c9a227;
+        --banquet-bg: #faf7f4;
+        --bs-font-sans-serif: "Inter", system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        --bs-primary: var(--banquet-primary);
+        --bs-primary-rgb: 92, 31, 46;
+      }
+
+      body {
+        font-family: var(--bs-font-sans-serif);
+        background: var(--banquet-bg);
+        max-width: 100%;
+      }
+
+      .navbar-banquet {
+        background: linear-gradient(135deg, var(--banquet-primary) 0%, var(--banquet-primary-dark) 100%);
+      }
+
+      .navbar-brand__logo {
+        height: 28px;
+        width: auto;
+      }
+
+      .btn-primary {
+        background-color: var(--banquet-primary);
+        border-color: var(--banquet-primary);
+      }
+      .btn-primary:hover,
+      .btn-primary:focus {
+        background-color: var(--banquet-primary-dark);
+        border-color: var(--banquet-primary-dark);
+      }
+      .btn-outline-primary {
+        color: var(--banquet-primary);
+        border-color: var(--banquet-primary);
+      }
+      .btn-outline-primary:hover {
+        background-color: var(--banquet-primary);
+        border-color: var(--banquet-primary);
+      }
+
+      .banquet-carousel__img {
+        height: 220px;
+        object-fit: cover;
+      }
+
+      @media (min-width: 576px) {
+        .banquet-carousel__img {
+          height: 320px;
+        }
+      }
+
+      .nav-link.active {
+        font-weight: 600;
+      }
+      .micro-animate {
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+      }
+      .micro-animate:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(92, 31, 46, 0.12);
+      }
+      .form-floating > label {
+        color: #6c757d;
+      }
+      .page-wrap {
+        padding-bottom: 40px;
+        max-width: 480px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      @media (min-width: 768px) {
+        .page-wrap {
+          max-width: 720px;
+        }
+      }
+
+      .status-badge--new {
+        background-color: #6c757d;
+      }
+      .status-badge--assigned {
+        background-color: var(--banquet-accent);
+        color: #212529;
+      }
+      .status-badge--completed {
+        background-color: #2d6a4f;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-banquet">
+      <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'home' %}">
+          <img
+            src="{% static 'images/Модуль 2/assets/icon2.svg' %}"
+            alt=""
+            class="navbar-brand__logo"
+            width="28"
+            height="28"
+          />
+          Банкетам.Нет
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#nav"
+          aria-controls="nav"
+          aria-expanded="false"
+          aria-label="Переключить меню"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="nav">
+          <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <span class="nav-link text-white-50 pe-0">
+                Вы: <span class="text-white">{{ user.username }}</span>
+                {% if user.is_staff or user.is_superuser %}
+                  <span class="badge text-bg-warning ms-1">Админ</span>
+                {% endif %}
+              </span>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'cabinet' %}">Кабинет</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'apply_booking' %}">Бронирование</a>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'login' %}">Вход</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'register' %}">Регистрация</a>
+            </li>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+              {% if user.is_staff or user.is_superuser %}
+                <li class="nav-item">
+                  <a class="nav-link" href="{% url 'admin_requests' %}">Админ-панель</a>
+                </li>
+              {% endif %}
+            {% endif %}
+
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="nav-link" href="{% url 'logout' %}">Выход</a>
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container page-wrap mt-4">
+      {% if messages %}
+      <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080; max-width: calc(100% - 1rem)">
+        {% for message in messages %}
+        <div
+          class="toast show align-items-center text-bg-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'primary' }}{% endif %} border-0 mb-2 micro-animate"
+          role="alert"
+          aria-live="assertive"
+          aria-atomic="true"
+        >
+          <div class="d-flex">
+            <div class="toast-body">
+              {{ message }}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </div>
+
+    <script src="{% static 'vendor/bootstrap/5.3.3/bootstrap.bundle.min.js' %}"></script>
+  </body>
+</html>
